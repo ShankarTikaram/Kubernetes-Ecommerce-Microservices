@@ -1,0 +1,4 @@
+@baseUrl = http://localhost:5095
+
+GET {{baseUrl}}/stock/1
+Accept: application/json

@@ -1,0 +1,4 @@
+@baseUrl = http://localhost:5046
+
+GET {{baseUrl}}/products
+Accept: application/json

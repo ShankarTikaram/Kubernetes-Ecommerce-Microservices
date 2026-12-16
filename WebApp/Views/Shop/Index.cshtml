@@ -1,0 +1,31 @@
+@model IReadOnlyList<WebApp.Controllers.ProductVm>
+@{
+    ViewData["Title"] = "Mini Shop";
+}
+
+<h1>Mini Shop</h1>
+@if (TempData["result"] is string result)
+{
+    <p role="status">@result</p>
+}
+
+<div class="row g-3">
+@foreach (var product in Model)
+{
+    <article class="col-sm-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">@product.Name</h2>
+                <p>@product.Price.ToString("0.00")</p>
+                <form asp-controller="Shop" asp-action="Order" method="post">
+                    <input type="hidden" name="productId" value="@product.Id" />
+                    <label for="quantity-@product.Id" class="form-label">Quantity</label>
+                    <input id="quantity-@product.Id" name="qty" type="number" min="1" value="1"
+                           required class="form-control mb-2" />
+                    <button class="btn btn-primary" type="submit">Order</button>
+                </form>
+            </div>
+        </div>
+    </article>
+}
+</div>

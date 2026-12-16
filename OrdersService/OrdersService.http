@@ -1,0 +1,4 @@
+@baseUrl = http://localhost:5174
+
+GET {{baseUrl}}/health/live
+Accept: application/json
